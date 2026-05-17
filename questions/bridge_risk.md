@@ -1,0 +1,1 @@
+Which bridge route had the biggest abnormal outflow?

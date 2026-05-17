@@ -1,0 +1,1 @@
+Which wallet accumulated the most USDC over the sample?
