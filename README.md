@@ -4,7 +4,11 @@ A local analytics prototype for answering supported blockchain data questions wi
 
 The project builds a deterministic synthetic DuckDB warehouse, plans a small set of analyst questions, executes validated read-only SQL, and writes machine-checkable report artifacts. It is intentionally offline by default: no provider key, RPC endpoint, hosted warehouse, or external API is required.
 
-## Features
+## Design intent
+
+Local verifiable onchain intelligence agent prototype with SQL provenance.
+
+## Implementation notes
 
 - Synthetic local warehouse with common onchain tables
 - Schema search and table description commands
@@ -15,7 +19,7 @@ The project builds a deterministic synthetic DuckDB warehouse, plans a small set
 - Reproducibility bundles and SVG charts
 - JSONL stdio tool loop for local automation experiments
 
-## Quick Start
+## Reproduce the run
 
 ```bash
 uv sync
@@ -29,17 +33,7 @@ uv run onchain-analytics dashboard
 uv run onchain-analytics export-demo-pack
 ```
 
-The demo question writes a verifiable JSON report under `outputs/reports/` and a static dashboard under `outputs/dashboard.html`.
-
-## Validation
-
-```bash
-uv run ruff check .
-uv run pytest -q
-uv run onchain-analytics --help
-```
-
-## Generated Artifacts
+## Artifacts
 
 - `fixtures/warehouse.duckdb`
 - `fixtures/schema_catalog.json`
@@ -48,9 +42,15 @@ uv run onchain-analytics --help
 - `outputs/charts/*.svg`
 - `outputs/bundles/*.json`
 - `outputs/sql_task_packet.md`
-- `outputs/dashboard.html`
-- `outputs/demo_pack.md`
 
-## Local Data Policy
+## Release checks
 
-All datasets are generated locally and are synthetic. Runtime warehouses, registries, reports, and dashboards are ignored by git so public commits only contain source code, tests, and reproducible fixtures.
+```bash
+uv run ruff check .
+uv run pytest -q
+uv run onchain-analytics --help
+```
+
+## Public data stance
+
+Every example in `verifiable-onchain-analytics` is fabricated for repeatability. Generated outputs are rebuildable artifacts, not source material.
